@@ -1,0 +1,34 @@
+{
+  "name": "contextory-github",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Standalone Github connector for Contextory",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test tests/*.test.mjs"
+  },
+  "files": [
+    "dist/",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "contextory": "0.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.1",
+    "typescript": "5.9.3"
+  },
+  "exports": {
+    ".": "./dist/index.js",
+    "./source.js": "./dist/source.js"
+  },
+  "dependencies": {
+    "remark-parse": "11.0.0",
+    "remark-gfm": "4.0.1",
+    "unified": "11.0.5"
+  }
+}
