@@ -1,9 +1,9 @@
 {
   "name": "contextory-github",
-  "version": "0.1.0",
+  "version": "0.1.0-alpha.1",
   "private": true,
   "type": "module",
-  "description": "Standalone Github connector for Contextory",
+  "description": "GitHub Issues connector for Contextory",
   "engines": {
     "node": ">=24"
   },
@@ -16,7 +16,7 @@
     "README.md"
   ],
   "peerDependencies": {
-    "contextory": "0.0.0"
+    "contextory": "0.1.0-alpha.1"
   },
   "devDependencies": {
     "@types/node": "24.19.1",
