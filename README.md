@@ -6,14 +6,14 @@ has no command of its own; you run the Contextory CLI.
 
 ## Install and run
 
-Use Node.js 24 or newer. Get the two matching private alpha tarballs and place
+Use Node.js 24 or newer. Get the two matching private beta tarballs and place
 them in a new workspace. From that workspace:
 
 ```sh
-npm install --save-exact --ignore-scripts ./contextory-0.1.0-alpha.1.tgz ./contextory-github-0.1.0-alpha.1.tgz
+npm install --save-exact --ignore-scripts ./contextory-1.0.0-beta.1.tgz ./contextory-github-1.0.0-beta.1.tgz
 ```
 
-Then follow the [Contextory GitHub quickstart](https://github.com/ivan-bustos/contextory#github-alpha-start-here)
+Then follow the [Contextory GitHub quickstart](https://github.com/ivan-bustos/contextory#github-beta-start-here)
 to create `contextory.config.json`, set up your read-only GitHub token, import
 issues to `knowledge/`, resume an interrupted run, or convert to OKF.
 
