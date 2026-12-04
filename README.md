@@ -6,16 +6,26 @@ has no command of its own; you run the Contextory CLI.
 
 ## Install and run
 
-Use Node.js 24 or newer. Get the two matching private beta tarballs and place
-them in a new workspace. From that workspace:
+Use Node.js 24 or newer. In a new workspace, install the matching beta pair:
 
 ```sh
-npm install --save-exact --ignore-scripts ./contextory-1.0.0-beta.1.tgz ./contextory-github-1.0.0-beta.1.tgz
+npm init -y
+npm install --save-exact contextory@1.0.0-beta.2 contextory-github@1.0.0-beta.2
 ```
 
-Then follow the [Contextory GitHub quickstart](https://github.com/ivan-bustos/contextory#github-beta-start-here)
-to create `contextory.config.json`, set up your read-only GitHub token, import
-issues to `knowledge/`, resume an interrupted run, or convert to OKF.
+Create `contextory.config.json` with the repository you want to import:
+
+```json
+{
+  "schemaVersion": 2,
+  "provider": {
+    "name": "github",
+    "instance": "my-stories",
+    "scope": { "kind": "repository", "value": "owner/repository" }
+  },
+  "downloadDirectory": "knowledge"
+}
+```
 
 The GitHub token belongs in the environment as `CONTEXTORY_GITHUB_TOKEN`, not in
 Git or the configuration file. Use a fine-grained token scoped to the one
@@ -33,5 +43,14 @@ sub-issues and Projects boards are not imported. Another `start` checks for
 new or changed issues and comments without rewriting unchanged JSON. It does
 not infer deletions from missing items.
 
-See [package compatibility and source builds](https://github.com/ivan-bustos/contextory/blob/main/docs/connector-packages.md)
-if you need to build both packages yourself. No public npm install is required.
+After exporting the token, run:
+
+```sh
+npm exec --offline -- contextory validate-config
+npm exec --offline -- contextory start
+```
+
+Use `npm exec --offline -- contextory resume` to continue an interrupted run.
+Keep generated knowledge and the `.contextory/` state out of version control
+when working with private issues. Redaction is pattern-based: review the
+output before sharing it.
