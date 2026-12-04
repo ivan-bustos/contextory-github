@@ -11,7 +11,7 @@ connector directly from the public npm registry:
 
 ```sh
 npm init -y
-npm install --save-exact contextory@latest contextory-github@latest --registry=https://registry.npmjs.org/
+npm install --save-exact contextory@latest contextory-github@latest
 ```
 
 This installs the versions tagged `latest` and pins them in your workspace.
