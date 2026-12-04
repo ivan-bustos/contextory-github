@@ -6,12 +6,17 @@ has no command of its own; you run the Contextory CLI.
 
 ## Install and run
 
-Use Node.js 24 or newer. In a new workspace, install the matching beta pair:
+Use Node.js 24 or newer. In a new workspace, install Contextory and this
+connector directly from the public npm registry:
 
 ```sh
 npm init -y
-npm install --save-exact contextory@1.0.0-beta.2 contextory-github@1.0.0-beta.2
+npm install --save-exact contextory@latest contextory-github@latest
 ```
+
+This installs the versions tagged `latest` and pins them in your workspace.
+If npm reports a peer dependency conflict, use a connector release that supports
+your Contextory version rather than forcing the install.
 
 Create `contextory.config.json` with the repository you want to import:
 
